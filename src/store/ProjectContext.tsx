@@ -186,6 +186,7 @@ interface AppContextType {
   state: AppState;
   dispatch: (action: AppAction) => void;
   loading: boolean;
+  loadError: boolean;
 }
 
 const AppContext = createContext<AppContextType | null>(null);
@@ -193,6 +194,7 @@ const AppContext = createContext<AppContextType | null>(null);
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const [loading, setLoading] = React.useState(true);
+  const [loadError, setLoadError] = React.useState(false);
   const stateRef = useRef(state);
   useEffect(() => { stateRef.current = state; }, [state]);
 
@@ -213,6 +215,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         dispatch({ type: 'SET_API_KEY', apiKey: HARDCODED_API_KEY });
       } catch (err) {
         console.error('Failed to load projects:', err);
+        setLoadError(true);
       } finally {
         setLoading(false);
       }
@@ -287,7 +290,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AppContext.Provider value={{ state, dispatch: wrappedDispatch, loading }}>
+    <AppContext.Provider value={{ state, dispatch: wrappedDispatch, loading, loadError }}>
       {children}
     </AppContext.Provider>
   );

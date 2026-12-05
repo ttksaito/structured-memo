@@ -3,7 +3,8 @@ import { Project, ProjectData, Column, Row, Cell, ChatMessage, CellInterest, Cha
 
 // ── Projects ──────────────────────────────────────────────
 export async function dbLoadProjects(): Promise<Project[]> {
-  const { data } = await supabase.from('projects').select('*').order('created_at');
+  const { data, error } = await supabase.from('projects').select('*').order('created_at');
+  if (error) throw error;
   return (data || []).map(p => ({ id: p.id, name: p.name, createdAt: p.created_at, memo: p.memo ?? '' }));
 }
 

@@ -5,7 +5,7 @@ import { createSampleData } from '../../utils/sampleData';
 import { Modal } from '../common/Modal';
 
 export function ProjectList() {
-  const { state, dispatch, loading } = useApp();
+  const { state, dispatch, loading, loadError } = useApp();
   const [showNew, setShowNew] = useState(false);
   const [newName, setNewName] = useState('');
   const [useSample, setUseSample] = useState(true);
@@ -39,6 +39,17 @@ export function ProjectList() {
     return (
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', color: '#9ca3af', fontSize: 15 }}>
         読み込み中...
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12, height: '100vh', color: '#6b7280', fontSize: 15 }}>
+        プロジェクトを読み込めませんでした
+        <button onClick={() => window.location.reload()} style={{ padding: '8px 16px', border: '1px solid #d1d5db', borderRadius: 6, background: '#fff', cursor: 'pointer' }}>
+          再読み込み
+        </button>
       </div>
     );
   }
