@@ -531,7 +531,8 @@ export default function App() {
                         ),
                       }}
                     >
-                      {memoText}
+                      {/* Web等からの貼り付けで混入するNBSPがあるとGFMの表として認識されないため通常の空白に置換 */}
+                      {memoText.replace(/\u00a0/g, ' ').replace(/[\u2028\u2029]/g, '\n')}
                     </ReactMarkdown>
                   ) : (
                     <span style={{ color: '#9ca3af' }}>
