@@ -33,6 +33,10 @@ style.textContent = `
   .markdown-body pre code { background: none; padding: 0; }
   .markdown-body hr { border: none; border-top: 1px solid rgba(0,0,0,0.15); margin: 8px 0; }
   .markdown-body blockquote { border-left: 3px solid #9ca3af; padding-left: 8px; color: #6b7280; margin: 4px 0; }
+  .markdown-body table { border-collapse: collapse; margin: 6px 0; display: block; overflow-x: auto; max-width: 100%; }
+  .markdown-body th, .markdown-body td { border: 1px solid #d1d5db; padding: 4px 8px; vertical-align: top; }
+  .markdown-body th:not([align]) { text-align: left; }
+  .markdown-body th { background: #f3f4f6; font-weight: 700; }
 `;
 document.head.appendChild(style);
 
