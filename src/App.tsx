@@ -4,6 +4,7 @@ import { ProjectList } from './components/Home/ProjectList';
 import { ColumnNav } from './components/ColumnNav/ColumnNav';
 import { DataTable } from './components/DataTable/DataTable';
 import { TableToolbar, SortKey, SortDir } from './components/DataTable/TableToolbar';
+import { openPdfWindow } from './utils/openPdfWindow';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
@@ -444,7 +445,7 @@ export default function App() {
                 )}
                 {selectedRowPdfUrl && (
                   <button
-                    onClick={() => window.open(selectedRowPdfUrl, '_blank', 'noopener,noreferrer')}
+                    onClick={() => openPdfWindow(selectedRowPdfUrl)}
                     title="論文PDFを開く"
                     style={{
                       padding: '1px 8px',

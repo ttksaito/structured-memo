@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useApp } from '../../store/ProjectContext';
 import { calcAttentionScore, scoreToColor } from '../../utils/interest';
+import { openPdfWindow } from '../../utils/openPdfWindow';
 import { Row, Column, Cell } from '../../types';
 import { Modal } from '../common/Modal';
 import { extractPaperInfo, PAPER_META_COLUMN, PAPER_SECTION_COLUMNS, PAPER_NON_SECTION_COLUMNS } from '../../services/paperExtract';
@@ -578,7 +579,7 @@ export function DataTable({ sortKey, sortDir, sortColId }: DataTableProps) {
             <span style={{ flex: 1, minWidth: 0 }}>No.{rowNumberById.get(rowDetailRow.id)}</span>
             {rowPdfUrl(rowDetailRow) && (
               <button
-                onClick={() => window.open(rowPdfUrl(rowDetailRow), '_blank', 'noopener,noreferrer')}
+                onClick={() => openPdfWindow(rowPdfUrl(rowDetailRow))}
                 style={{
                   padding: '2px 8px',
                   fontSize: 11,
