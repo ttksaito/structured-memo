@@ -444,7 +444,7 @@ export default function App() {
                 )}
                 {selectedRowPdfUrl && (
                   <button
-                    onClick={() => window.open(selectedRowPdfUrl, '_blank', 'noopener,noreferrer')}
+                    onClick={() => window.open(`${selectedRowPdfUrl}#toolbar=0`, '_blank', 'noopener,noreferrer')}
                     title="論文PDFを開く"
                     style={{
                       padding: '1px 8px',

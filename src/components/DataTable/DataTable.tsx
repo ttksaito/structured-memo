@@ -578,7 +578,7 @@ export function DataTable({ sortKey, sortDir, sortColId }: DataTableProps) {
             <span style={{ flex: 1, minWidth: 0 }}>No.{rowNumberById.get(rowDetailRow.id)}</span>
             {rowPdfUrl(rowDetailRow) && (
               <button
-                onClick={() => window.open(rowPdfUrl(rowDetailRow), '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open(`${rowPdfUrl(rowDetailRow)}#toolbar=0`, '_blank', 'noopener,noreferrer')}
                 style={{
                   padding: '2px 8px',
                   fontSize: 11,
